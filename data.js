@@ -2000,10 +2000,7 @@ const KRONIKA = {
    "chapterTitle": "Kapitola 2: Dolní ulice a staré město",
    "address": "Kozí ulice, Havlíčkův Brod",
    "cp": "",
-   "gps": [
-    49.606,
-    15.578
-   ],
+   "gps":[49.60882, 15.57910],
    "photos": [
     {
      "src": "images/24-kozi-ulice-s-kavarnou-kozi-1.jpg",
