@@ -2363,10 +2363,7 @@ const KRONIKA = {
    "chapterTitle": "Kapitola 3: Kostely, věže a zvony",
    "address": "Kostel svaté Rodiny, Havlíčkův Brod",
    "cp": "",
-   "gps": [
-    49.6085,
-    15.5785
-   ],
+   "gps": [49.60958, 15.57914],
    "photos": [
     {
      "src": "images/28-kostel-svate-rodiny-a-kaple-boziho-hrobu-1.jpg",
