@@ -75,7 +75,7 @@ function openDetail(id){
     '<h2>'+esc(it.title)+'</h2>'+
     '<p class="detail-meta">'+esc(it.address)+' · GPS '+it.gps[0]+', '+it.gps[1]+
     ' · <a href="https://www.openstreetmap.org/?mlat='+it.gps[0]+'&mlon='+it.gps[1]+'#map=18/'+it.gps[0]+'/'+it.gps[1]+'" target="_blank" rel="noopener">zobrazit na mapě</a></p>'+
-    '<div class="gallery">'+gal+'</div>'+
+    '<div class="gallery">'+gal+'</div>'+historyHtml(it)+
     '<h3>Co je doložené</h3>'+blocksHtml(it.dolozene)+
     (it.rika&&it.rika.length?'<h3>Co se říká</h3>'+blocksHtml(it.rika):'')+
     '<div class="verdikt"><h3>Verdikt</h3>'+blocksHtml(it.verdikt)+'</div>'+
@@ -137,3 +137,51 @@ map.fitBounds(bounds,{padding:[30,30]});
 renderGrid();
 const m=location.hash.match(/polozka-(\d+)/);
 if(m) openDetail(Number(m[1]));
+
+
+// --- Archiv starých fotek a srovnání tehdy/dnes ---
+let archiveTheme='Vše', archivePeriod='Vše';
+const archiveGrid=document.getElementById('archive-grid');
+const archiveCount=document.getElementById('archive-count');
+function yearLabel(x){ return x.year ? (x.approx ? 'kolem '+x.year : String(x.year)) : 'bez datace'; }
+function periodOf(y){ if(!y) return 'bez datace'; if(y<=1900) return 'do roku 1900'; if(y<=1920) return '1901–1920'; if(y<=1945) return '1921–1945'; return 'po roce 1945'; }
+function makeArchiveFilters(el,values,get,set){
+  el.innerHTML='';
+  values.forEach(v=>{
+    const b=document.createElement('button'); b.textContent=v; b.classList.toggle('active',get()===v);
+    b.onclick=()=>{set(v); makeArchiveFilters(el,values,get,set); renderArchive();}; el.appendChild(b);
+  });
+}
+const archiveThemes=['Vše',...new Set(ARCHIVE.map(x=>x.theme))];
+const archivePeriods=['Vše','do roku 1900','1901–1920','1921–1945','po roce 1945','bez datace'];
+function renderArchive(){
+  const list=ARCHIVE.filter(x=>(archiveTheme==='Vše'||x.theme===archiveTheme)&&(archivePeriod==='Vše'||periodOf(x.year)===archivePeriod));
+  archiveCount.textContent='Zobrazeno '+list.length+' z '+ARCHIVE.length+' starých fotek';
+  archiveGrid.innerHTML=list.map(x=>{
+    const idx=ARCHIVE.indexOf(x);
+    return '<button class="archive-card" onclick="openArchiveLightbox('+idx+')"><img src="'+x.src+'" alt="'+esc(x.caption)+'" loading="lazy"><span class="archive-card-body" style="display:block"><span class="archive-year">'+yearLabel(x)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.theme)+' · kolorovaný dobový snímek</p></span></button>';
+  }).join('');
+}
+function refreshArchiveFilters(){
+  makeArchiveFilters(document.getElementById('archive-themes'),archiveThemes,()=>archiveTheme,v=>archiveTheme=v);
+  makeArchiveFilters(document.getElementById('archive-periods'),archivePeriods,()=>archivePeriod,v=>archivePeriod=v);
+}
+refreshArchiveFilters(); renderArchive();
+document.querySelectorAll('[data-archive-theme]').forEach(a=>a.addEventListener('click',()=>{
+  archiveTheme=a.dataset.archiveTheme; archivePeriod='Vše'; refreshArchiveFilters(); renderArchive();
+}));
+function openArchiveLightbox(idx){
+  lbItem={photos:ARCHIVE.map(x=>({src:x.src,alt:x.caption}))}; lbIdx=idx; lb.hidden=false; showLb();
+}
+function historyHtml(it){
+  const list=ARCHIVE.filter(x=>x.itemId===it.id);
+  if(!list.length) return '';
+  return '<h3>Jak to vypadalo dřív</h3><div class="timeline">'+list.map(x=>{
+    const idx=ARCHIVE.indexOf(x);
+    return '<figure><img src="'+x.src+'" alt="'+esc(x.caption)+'" loading="lazy" onclick="openArchiveLightbox('+idx+')"><figcaption><b>'+yearLabel(x)+'</b> · '+esc(x.title)+'</figcaption></figure>';
+  }).join('')+'</div>';
+}
+const compareRange=document.getElementById('compare-range');
+const compareWrap=document.querySelector('.compare-new-wrap');
+function setCompare(){ compareWrap.style.width=compareRange.value+'%'; }
+compareRange.addEventListener('input',setCompare); setCompare();

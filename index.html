@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"><meta name="google-site-verification" content="n0xKB9aSmHPeDaHuFgoQxIVvbL4YYJLeCQQsr7mk8Qw" />
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Obrazová kronika Havlíčkova Brodu</title>
 <meta name="description" content="Obrazová kronika Havlíčkova Brodu – 35 domů, kostelů, vil a záhad. Fotky Zdeňka, historie a pověsti.">
@@ -12,9 +12,9 @@
 <header class="hero">
   <p class="hero-kicker">Havlíčkův Brod · prosinec 2026</p>
   <h1>Obrazová kronika<br>Havlíčkova Brodu</h1>
-  <p class="hero-sub">35 domů, kostelů, vil a záhad. Co je doložené, co se říká – a verdikt ke každému.</p>
+  <p class="hero-sub">35 domů, kostelů, vil a záhad. Dnešní Brod, staré fotky a příběhy mezi nimi.</p>
   <nav class="hero-nav">
-    <a href="#mapa">Mapa</a><a href="#polozky">Položky</a><a href="#o-kronice">O kronice</a>
+    <a href="#mapa">Mapa</a><a href="#polozky">Položky</a><a href="#tehdy-dnes">Tehdy a dnes</a><a href="#archiv">Archiv fotek</a><a href="#o-kronice">O kronice</a>
   </nav>
 </header>
 
@@ -41,10 +41,37 @@
     <div id="detail-content"></div>
   </section>
 
+  <section id="tehdy-dnes" class="section">
+    <h2>Brod tehdy a dnes</h2>
+    <p class="section-sub">Jedno místo, dva časy. Posuň jezdec a porovnej Starou radnici v roce 1884 s dnešní podobou.</p>
+    <div class="compare" id="compare">
+      <img class="compare-old" src="images/archive/01-stara-radnice-87-archiv-1884.jpg" alt="Stará radnice, rok 1884">
+      <div class="compare-new-wrap"><img class="compare-new" src="images/01-stara-radnice-87-1.jpg" alt="Stará radnice dnes"></div>
+      <span class="compare-label left">1884</span><span class="compare-label right">dnes</span>
+      <input id="compare-range" type="range" min="0" max="100" value="50" aria-label="Porovnání tehdy a dnes">
+    </div>
+    <div class="theme-cards">
+      <a href="#archiv" data-archive-theme="Náměstí a staré město"><img src="images/archive/01-havlickovo-namesti-archiv-sjezd-velocipedistu-1911.jpg" alt=""><span>Havlíčkovo náměstí</span></a>
+      <a href="#archiv" data-archive-theme="Dolní ulice"><img src="images/archive/36-fettrov-dum-148-1.jpg" alt=""><span>Dolní ulice</span></a>
+      <a href="#archiv" data-archive-theme="Ostrov a Sázava"><img src="images/archive/41-ostrov-sazava-archiv-kaplicka-1900.jpg" alt=""><span>Ostrov a Sázava</span></a>
+      <a href="#archiv" data-archive-theme="Průmysl a doprava"><img src="images/archive/39-stara-nadrazni-budova-1906-1.jpg" alt=""><span>Zmizelý Brod</span></a>
+    </div>
+  </section>
+
+  <section id="archiv" class="section">
+    <h2>Archiv starých fotek</h2>
+    <p class="section-sub">Vybrané kolorované dobové snímky. Tříděné podle tématu a času, ne jako jeden velký mrak.</p>
+    <div id="archive-themes" class="filters"></div>
+    <div id="archive-periods" class="filters"></div>
+    <p id="archive-count" class="count"></p>
+    <div id="archive-grid" class="archive-grid"></div>
+  </section>
+
   <section id="o-kronice" class="section about">
     <h2>O kronice</h2>
     <p>Zdeněk fotí v terénu a přidává vzpomínky a místní znalost, Ronny dohledává historii a zdroje a vede záznamy. Kronika vznikla v prosinci 2026 z focení fasád v Havlíčkově Brodě.</p>
     <p>U každé položky oddělujeme, co je doložené, od toho, co se jen říká. Pověsti jsou označené jako pověsti a otevřené otázky zůstávají otevřené, dokud se odpověď nenajde.</p>
+    <p>Kronika se neustále rozrůstá o další dobové snímky i vzpomínky. S rostoucím množstvím materiálu se může stát, že se u některé fotografie objeví nepřesný název, rok nebo určení místa – za případné nesrovnalosti se předem omlouvám. Pokud na nějakou chybu narazíte, místo poznáte přesněji, nebo máte doma vlastní staré fotky Brodu, budu moc rád za zprávu přes <a href="https://www.facebook.com/zdenek.mach.9026" target="_blank" rel="noopener">můj Facebook</a>.</p>
     <p class="credit">Fotky: Zdeněk, prosinec 2026. Zdeňkovi při kronice pomáhal Ronny.</p>
   </section>
 </main>
@@ -62,6 +89,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
+<script src="archive-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
