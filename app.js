@@ -185,3 +185,6 @@ const compareRange=document.getElementById('compare-range');
 const compareWrap=document.querySelector('.compare-new-wrap');
 function setCompare(){ compareWrap.style.width=compareRange.value+'%'; }
 compareRange.addEventListener('input',setCompare); setCompare();
+
+// Ochrana fotek: pravé tlačítko nad obrázky
+document.addEventListener('contextmenu',e=>{ if(e.target.closest('img')) e.preventDefault(); });
