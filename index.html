@@ -6,7 +6,7 @@
 <title>Obrazová kronika Havlíčkova Brodu</title>
 <meta name="description" content="Obrazová kronika Havlíčkova Brodu – 35 domů, kostelů, vil a záhad. Fotky Zdeňka, historie a pověsti.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20270102b">
+<link rel="stylesheet" href="style.css?v=20270102c">
 </head>
 <body>
 <header class="hero">
@@ -14,7 +14,7 @@
   <h1>Obrazová kronika<br>Havlíčkova Brodu</h1>
   <p class="hero-sub">35 domů, kostelů, vil a záhad. Dnešní Brod, staré fotky a příběhy mezi nimi.</p>
   <nav class="hero-nav">
-    <a href="#mapa">Mapa</a><a href="#ulice">Ulice a čtvrti</a><a href="#polozky">Položky</a><a href="#tehdy-dnes">Tehdy a dnes</a><a href="#archiv">Archiv fotek</a><a href="#o-kronice">O kronice</a>
+    <a href="#mapa">Mapa</a><a href="#polozky">Položky</a><a href="#tehdy-dnes">Tehdy a dnes</a><a href="#archiv">Archiv fotek</a><a href="#o-kronice">O kronice</a>
   </nav>
 </header>
 
@@ -25,11 +25,6 @@
     <div id="map" role="application" aria-label="Mapa Havlíčkova Brodu s položkami kroniky"></div>
   </section>
 
-  <section id="ulice" class="section">
-    <h2>Ulice a čtvrti</h2>
-    <p class="section-sub">Staré fotky z tátova archivu podle ulic a čtvrtí, v každé od nejstarší po nejnovější.</p>
-    <div id="streets"></div>
-  </section>
 
   <section id="polozky" class="section">
     <h2>Položky kroniky</h2>
@@ -66,11 +61,16 @@
 
   <section id="archiv" class="section">
     <h2>Archiv starých fotek</h2>
-    <p class="section-sub">Vybrané kolorované dobové snímky. Tříděné podle tématu a času.</p>
-    <div id="archive-themes" class="filters"></div>
-    <div id="archive-periods" class="filters"></div>
-    <p id="archive-count" class="count"></p>
-    <div id="archive-grid" class="archive-grid"></div>
+    <p class="section-sub">Staré fotky podle ulic, čtvrtí a témat. Vyber kartu a galerie se otevře, v každé od nejstarší po nejnovější.</p>
+    <div id="archive-cards"></div>
+    <div id="archive-gallery" hidden>
+      <button id="archive-back" class="back">← Zpět na přehled archivu</button>
+      <h3 id="archive-gallery-title" class="archive-gallery-title"></h3>
+      <div id="archive-periods" class="filters"></div>
+      <p id="archive-count" class="count"></p>
+      <div id="archive-grid" class="archive-grid"></div>
+      <p class="archive-more-wrap"><button id="archive-more" class="archive-more" hidden>Zobrazit další fotky</button></p>
+    </div>
   </section>
 
   <section id="o-kronice" class="section about">
@@ -96,8 +96,8 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20270102b"></script>
-<script src="archive-data.js?v=20270102b"></script>
-<script src="app.js?v=20270102b"></script>
+<script src="data.js?v=20270102c"></script>
+<script src="archive-data.js?v=20270102c"></script>
+<script src="app.js?v=20270102c"></script>
 </body>
 </html>

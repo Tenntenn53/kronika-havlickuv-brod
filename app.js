@@ -169,46 +169,119 @@ function initMap(){
 safe('mapa',initMap);
 
 
-// --- Archiv starých fotek a srovnání tehdy/dnes ---
-let archiveTheme='Vše', archivePeriod='Vše';
+// --- Archiv starých fotek: sbalený rozcestník podle ulic a témat ---
+// Při načtení se vykreslí jen karty; galerie se otevře až po kliknutí,
+// chronologicky, po 12 fotkách s tlačítkem „Zobrazit další fotky“.
 const archiveGrid=document.getElementById('archive-grid');
 const archiveCount=document.getElementById('archive-count');
+const archiveCardsEl=document.getElementById('archive-cards');
+const archiveGalleryEl=document.getElementById('archive-gallery');
+const archiveTitleEl=document.getElementById('archive-gallery-title');
+const archiveMoreBtn=document.getElementById('archive-more');
+const ARCHIVE_PAGE=12;
+let archiveGroup=null, archivePeriod='Vše', archiveShown=ARCHIVE_PAGE, archiveCurrent=[];
 function yearLabel(x){ return x.year ? (x.approx ? 'kolem '+x.year : String(x.year)) : 'bez datace'; }
 function periodOf(y){ if(!y) return 'bez datace'; if(y<=1900) return 'do roku 1900'; if(y<=1920) return '1901–1920'; if(y<=1945) return '1921–1945'; return 'po roce 1945'; }
+function chrono(a,b){ return (a.year==null)-(b.year==null)||(a.year||9999)-(b.year||9999); }
+const STREET_ORDER=['Štáflova (Kobzinova) a děkanský kostel','Pivovarská a Havlíčkovo náměstí','Husova a Smetanovo náměstí','Smetanovo náměstí – klášter a gymnázium','U Plynárny, jatky a Sázava','Žižkova a okraj města'];
+const THEME_ORDER=['Náměstí a staré město','Dolní ulice','Ostrov a Sázava','Pohlednice','Pohledy na město','Život města','Ulice a občanská vybavenost','Park Budoucnost','Průmysl a doprava','Asanace starého Brodu'];
+function archiveGroups(){
+  if(!HAS_ARCHIVE) return [];
+  const groups=[{key:'all',label:'Všechny fotky',kind:'Celý archiv',list:ARCHIVE.slice()}];
+  STREET_ORDER.forEach(st=>{
+    const list=ARCHIVE.filter(x=>x.street===st);
+    if(list.length) groups.push({key:'street:'+st,label:st,kind:'Ulice a čtvrti',list:list});
+  });
+  const themes=[...new Set(ARCHIVE.map(x=>x.theme))].filter(t=>!STREET_ORDER.includes(t));
+  themes.sort((a,b)=>{
+    const ia=THEME_ORDER.indexOf(a), ib=THEME_ORDER.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+  themes.forEach(t=>{
+    const list=ARCHIVE.filter(x=>x.theme===t);
+    if(list.length) groups.push({key:'theme:'+t,label:t,kind:'Témata',list:list});
+  });
+  groups.forEach(g=>g.list.sort(chrono));
+  return groups;
+}
+let ARCHIVE_GROUPS=[];
+function renderArchiveCards(){
+  if(!archiveCardsEl || !HAS_ARCHIVE) return;
+  ARCHIVE_GROUPS=archiveGroups();
+  let html='', lastKind='';
+  ARCHIVE_GROUPS.forEach((g,i)=>{
+    if(g.kind!==lastKind){ if(lastKind) html+='</div>'; html+='<h3 class="archive-group-title">'+esc(g.kind)+'</h3><div class="archive-cards">'; lastKind=g.kind; }
+    const cover=g.list[0];
+    html+='<button class="archive-cat" onclick="openArchiveGroup('+i+')">'+
+      '<img src="'+cover.src+'" alt="" loading="lazy">'+
+      '<span class="archive-cat-body" style="display:block"><span class="card-num">'+esc(g.kind)+'</span>'+
+      '<h3>'+esc(g.label)+'</h3><p>'+g.list.length+' fotek</p></span></button>';
+  });
+  if(lastKind) html+='</div>';
+  archiveCardsEl.innerHTML=html;
+}
+function openArchiveGroup(i){
+  const g=ARCHIVE_GROUPS[i]; if(!g) return;
+  archiveGroup=g; archivePeriod='Vše'; archiveShown=ARCHIVE_PAGE;
+  if(archiveGalleryEl) archiveGalleryEl.hidden=false;
+  if(archiveTitleEl) archiveTitleEl.textContent=g.label+' ('+g.list.length+' fotek)';
+  safe('filtry archivu',refreshArchiveFilters);
+  safe('archiv',renderArchive);
+  if(archiveGalleryEl && archiveGalleryEl.scrollIntoView) archiveGalleryEl.scrollIntoView({behavior:'smooth'});
+}
+function openArchiveTheme(theme){
+  if(!ARCHIVE_GROUPS.length) ARCHIVE_GROUPS=archiveGroups();
+  let i=ARCHIVE_GROUPS.findIndex(g=>g.key==='theme:'+theme||g.key==='street:'+theme);
+  if(i<0) i=0;
+  openArchiveGroup(i);
+}
 function makeArchiveFilters(el,values,get,set){
   if(!el) return;
   el.innerHTML='';
   values.forEach(v=>{
     const b=document.createElement('button'); b.textContent=v; b.classList.toggle('active',get()===v);
-    b.onclick=()=>{set(v); safe('filtry archivu',()=>makeArchiveFilters(el,values,get,set)); safe('archiv',renderArchive);}; el.appendChild(b);
+    b.onclick=()=>{set(v); archiveShown=ARCHIVE_PAGE; safe('filtry archivu',()=>makeArchiveFilters(el,values,get,set)); safe('archiv',renderArchive);}; el.appendChild(b);
   });
 }
-const archiveThemes=['Vše',...(HAS_ARCHIVE ? new Set(ARCHIVE.map(x=>x.theme)) : [])];
 const archivePeriods=['Vše','do roku 1900','1901–1920','1921–1945','po roce 1945','bez datace'];
 function renderArchive(){
-  if(!HAS_ARCHIVE || !archiveGrid) return;
-  const list=ARCHIVE.filter(x=>(archiveTheme==='Vše'||x.theme===archiveTheme)&&(archivePeriod==='Vše'||periodOf(x.year)===archivePeriod));
-  archiveCount.textContent='Zobrazeno '+list.length+' z '+ARCHIVE.length+' starých fotek';
-  archiveGrid.innerHTML=list.map(x=>{
+  if(!HAS_ARCHIVE || !archiveGrid || !archiveGroup) return;
+  archiveCurrent=archiveGroup.list.filter(x=>archivePeriod==='Vše'||periodOf(x.year)===archivePeriod);
+  const shown=archiveCurrent.slice(0,archiveShown);
+  archiveCount.textContent='Zobrazeno '+shown.length+' z '+archiveCurrent.length+' fotek'+
+    (archivePeriod!=='Vše' ? ' (období '+archivePeriod+')' : '')+
+    ' · celý archiv má '+ARCHIVE.length+' fotek';
+  archiveGrid.innerHTML=shown.map(x=>{
     const idx=ARCHIVE.indexOf(x);
-    return '<button class="archive-card" onclick="openArchiveLightbox('+idx+')"><img src="'+x.src+'" alt="'+esc(x.caption)+'" loading="lazy"><span class="archive-card-body" style="display:block"><span class="archive-year">'+yearLabel(x)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.theme)+' · kolorovaný dobový snímek</p></span></button>';
+    return '<button class="archive-card" onclick="openArchiveLightbox('+idx+',\'gallery\')"><img src="'+x.src+'" alt="'+esc(x.caption)+'" loading="lazy"><span class="archive-card-body" style="display:block"><span class="archive-year">'+yearLabel(x)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.street||x.theme)+'</p></span></button>';
   }).join('');
+  if(archiveMoreBtn) archiveMoreBtn.hidden=archiveShown>=archiveCurrent.length;
 }
 function refreshArchiveFilters(){
-  makeArchiveFilters(document.getElementById('archive-themes'),archiveThemes,()=>archiveTheme,v=>archiveTheme=v);
   makeArchiveFilters(document.getElementById('archive-periods'),archivePeriods,()=>archivePeriod,v=>archivePeriod=v);
 }
-safe('filtry archivu',refreshArchiveFilters);
-safe('archiv',renderArchive);
+safe('karty archivu',renderArchiveCards);
+safe('ovládání archivu',()=>{
+  if(archiveMoreBtn) archiveMoreBtn.onclick=()=>{ archiveShown+=ARCHIVE_PAGE; safe('archiv',renderArchive); };
+  const back=document.getElementById('archive-back');
+  if(back) back.onclick=()=>{
+    if(archiveGalleryEl) archiveGalleryEl.hidden=true;
+    archiveGroup=null;
+    const sec=document.getElementById('archiv');
+    if(sec && sec.scrollIntoView) sec.scrollIntoView({behavior:'smooth'});
+  };
+});
 safe('odkazy na témata archivu',()=>{
   document.querySelectorAll('[data-archive-theme]').forEach(a=>a.addEventListener('click',()=>{
-    archiveTheme=a.dataset.archiveTheme; archivePeriod='Vše';
-    safe('filtry archivu',refreshArchiveFilters); safe('archiv',renderArchive);
+    safe('archiv',()=>openArchiveTheme(a.dataset.archiveTheme));
   }));
 });
-function openArchiveLightbox(idx){
+function openArchiveLightbox(idx,scope){
   if(!HAS_ARCHIVE) return;
-  lbItem={photos:ARCHIVE.map(x=>({src:x.src,alt:x.caption}))}; lbIdx=idx; lb.hidden=false; showLb();
+  const list=(scope==='gallery' && archiveCurrent.length) ? archiveCurrent : ARCHIVE;
+  lbItem={photos:list.map(x=>({src:x.src,alt:x.caption}))};
+  lbIdx=Math.max(0,list.indexOf(ARCHIVE[idx]));
+  lb.hidden=false; showLb();
 }
 function historyHtml(it){
   if(!HAS_ARCHIVE) return '';
@@ -231,18 +304,3 @@ safe('srovnání tehdy a dnes',()=>{
 safe('ochrana fotek',()=>{
   document.addEventListener('contextmenu',e=>{ if(e.target.closest('img')) e.preventDefault(); });
 });
-
-// --- Rozcestník podle ulic a čtvrtí ---
-const STREET_ORDER=['Štáflova (Kobzinova) a děkanský kostel','Pivovarská a Havlíčkovo náměstí','Husova a Smetanovo náměstí','Smetanovo náměstí – klášter a gymnázium','U Plynárny, jatky a Sázava','Žižkova a okraj města'];
-function renderStreets(){
-  const el=document.getElementById('streets'); if(!el || !HAS_ARCHIVE) return;
-  el.innerHTML=STREET_ORDER.map(st=>{
-    const list=ARCHIVE.filter(x=>x.street===st).slice().sort((a,b)=>(a.year==null)-(b.year==null)||(a.year||9999)-(b.year||9999));
-    if(!list.length) return '';
-    return '<div class="street"><h3>'+esc(st)+' <span class="street-count">'+list.length+' fotek</span></h3><div class="archive-grid">'+
-      list.map(x=>{const idx=ARCHIVE.indexOf(x);
-        return '<button class="archive-card" onclick="openArchiveLightbox('+idx+')"><img src="'+x.src+'" alt="'+esc(x.caption)+'" loading="lazy"><span class="archive-card-body" style="display:block"><span class="archive-year">'+yearLabel(x)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.note||'')+'</p></span></button>';}).join('')+
-      '</div></div>';
-  }).join('');
-}
-safe('ulice a čtvrti',renderStreets);
