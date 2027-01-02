@@ -1520,6 +1520,17 @@ const ARCHIVE = [
     "approx": true
   },
   {
+    "src": "images/archive/tatuv-zizkova-chorobinec-1898.jpg",
+    "title": "Žižkova ulice čp. 34: Městský chorobinec, 1898",
+    "caption": "Žižkova ulice čp. 34: Městský chorobinec (původně nemocnice, dnes Městská policie). Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1898,
+    "theme": "Žižkova a okraj města",
+    "street": "Žižkova a okraj města",
+    "itemId": null,
+    "place": "Žižkova a okraj města",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
     "src": "images/archive/tatuv-husova-restaurace.jpg",
     "title": "Nárožní restaurace u hlavní silnice, 70.–80. léta",
     "caption": "Nárožní restaurace u hlavní silnice, 70.–80. léta. Z tátova archivu (kolorovaný dobový snímek)",
