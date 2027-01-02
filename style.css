@@ -97,3 +97,5 @@ footer{text-align:center;color:var(--muted);padding:34px 20px;border-top:3px dou
 .timeline figure{margin:0}.timeline img{width:100%;height:125px;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
 .timeline figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}.timeline b{color:#315c46}
 @media(max-width:640px){.compare{aspect-ratio:4/3}.hero-nav a{display:inline-block;margin:5px 8px}}
+
+.street{margin:34px 0}.street>h3{font-size:1.45rem;border-bottom:2px solid var(--line);padding-bottom:6px}.street-count{color:var(--muted);font-size:.95rem;font-family:inherit}

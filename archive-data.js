@@ -78,6 +78,17 @@ const ARCHIVE = [
     "place": "Havlíčkův Brod"
   },
   {
+    "src": "images/archive/tatuv-kobzinova-1893.jpg",
+    "title": "Kobzinova (Štáflova) ulice, rok 1893",
+    "caption": "Kobzinova (Štáflova) ulice, rok 1893. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1893,
+    "theme": "Štáflova (Kobzinova) a děkanský kostel",
+    "street": "Štáflova (Kobzinova) a děkanský kostel",
+    "itemId": 23,
+    "place": "Štáflova (Kobzinova) a děkanský kostel",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
     "src": "images/archive/archiv-dolni-ulice-zapad-1894.jpg",
     "title": "Dolní ulice, západní strana, před rokem 1894, cirkusoví velbloudi",
     "caption": "Dolní ulice, západní strana, před rokem 1894, cirkusoví velbloudi (kolorovaný dobový snímek)",
@@ -263,6 +274,54 @@ const ARCHIVE = [
     "theme": "Ostrov a Sázava",
     "itemId": 42,
     "place": "42 nová: Port Artur a Černý most",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-kobzinova-dva-muzi.jpg",
+    "title": "Kobzinova ulice, přelom 19. a 20. století",
+    "caption": "Kobzinova ulice, přelom 19. a 20. století. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1900,
+    "theme": "Štáflova (Kobzinova) a děkanský kostel",
+    "street": "Štáflova (Kobzinova) a děkanský kostel",
+    "itemId": 23,
+    "place": "Štáflova (Kobzinova) a děkanský kostel",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-kostel-cedule.jpg",
+    "title": "Boční fasáda kláštera s tabulí VYŠŠÍ GYMNASIUM",
+    "caption": "Boční fasáda kláštera s tabulí VYŠŠÍ GYMNASIUM. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1900,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-kostel-zblizka.jpg",
+    "title": "Klášterní kostel sv. Rodiny zblízka",
+    "caption": "Klášterní kostel sv. Rodiny zblízka. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1900,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-kostel-stromy.jpg",
+    "title": "Prostranství před klášterem se stromy a sloupem",
+    "caption": "Prostranství před klášterem se stromy a sloupem. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1900,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
     "approx": true
   },
   {
@@ -478,6 +537,114 @@ const ARCHIVE = [
     "approx": true
   },
   {
+    "src": "images/archive/tatuv-ulice-pivovar-vozy.jpg",
+    "title": "Nádvoří Měšťanského pivovaru čp. 27 s povozy",
+    "caption": "Nádvoří Měšťanského pivovaru čp. 27 s povozy. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "Pivovarská a Havlíčkovo náměstí",
+    "street": "Pivovarská a Havlíčkovo náměstí",
+    "itemId": null,
+    "place": "Pivovarská a Havlíčkovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-ulice-dav-vlajky.jpg",
+    "title": "Slavnost na nádvoří Měšťanského pivovaru",
+    "caption": "Slavnost na nádvoří Měšťanského pivovaru. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "Pivovarská a Havlíčkovo náměstí",
+    "street": "Pivovarská a Havlíčkovo náměstí",
+    "itemId": null,
+    "place": "Pivovarská a Havlíčkovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-gymnasium-pohlednice.jpg",
+    "title": "Německý Brod – C. k. gymnasium",
+    "caption": "Německý Brod – C. k. gymnasium. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-pohlednice-vinetace.jpg",
+    "title": "Vinětová pohlednice kláštera",
+    "caption": "Vinětová pohlednice kláštera. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-roh-budovy-deti.jpg",
+    "title": "Boční křídlo kláštera s barokní bránou a dětmi",
+    "caption": "Boční křídlo kláštera s barokní bránou a dětmi. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-verejne-obecni-jatky.jpg",
+    "title": "Veřejné obecní jatky s řezníkem v zástěře",
+    "caption": "Veřejné obecní jatky s řezníkem v zástěře. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-plynarna-plynojem.jpg",
+    "title": "Plynárna a jatky z ulice",
+    "caption": "Plynárna a jatky z ulice. Z tátova archivu (retušovaný dobový snímek)",
+    "year": 1910,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (retušovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-plynojem-areal.jpg",
+    "title": "Plynojem a budova jatek ze svahu",
+    "caption": "Plynojem a budova jatek ze svahu. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-plynarna-areal.jpg",
+    "title": "Plynárna přes cihlové sloupky plotu",
+    "caption": "Plynárna přes cihlové sloupky plotu. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1910,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
     "src": "images/archive/01-stara-radnice-87-archiv-severni-strana-1911.jpg",
     "title": "Domy na severní straně Havlíčkova náměstí, před rokem 1911",
     "caption": "Domy na severní straně Havlíčkova náměstí, před rokem 1911 (kolorovaný dobový snímek)",
@@ -534,6 +701,17 @@ const ARCHIVE = [
     "itemId": null,
     "place": "Havlíčkův Brod",
     "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-hejtmanstvi-1919.jpg",
+    "title": "Německý Brod – Hejtmanství, rok 1919",
+    "caption": "Německý Brod – Hejtmanství, rok 1919. Z tátova archivu (retušovaný dobový snímek)",
+    "year": 1919,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (retušovaný dobový snímek)"
   },
   {
     "src": "images/archive/41-ostrov-sazava-archiv-basta-1920.jpg",
@@ -665,6 +843,17 @@ const ARCHIVE = [
     "approx": true
   },
   {
+    "src": "images/archive/tatuv-klaster-dvur-1927.jpg",
+    "title": "Na dvoře gymnasijním, rok 1927",
+    "caption": "Na dvoře gymnasijním, rok 1927. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1927,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 34,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
     "src": "images/archive/archiv-domy-jezkovsky-veverinovsky.jpg",
     "title": "Domy Ježkovský a Veverinovský na Havlíčkově náměstí, léta 1925–1930",
     "caption": "Domy Ježkovský a Veverinovský na Havlíčkově náměstí, léta 1925–1930 (kolorovaný dobový snímek)",
@@ -731,6 +920,125 @@ const ARCHIVE = [
     "approx": true
   },
   {
+    "src": "images/archive/tatuv-husova-stare-domy.jpg",
+    "title": "Husova ulice, 1. polovina 20. století",
+    "caption": "Husova ulice, 1. polovina 20. století. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-kostel-strazni-budka.jpg",
+    "title": "Klášter jako kasárna se strážní budkou",
+    "caption": "Klášter jako kasárna se strážní budkou. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-dvur-mala-budova.jpg",
+    "title": "Zadní trakt gymnázia se starou tělocvičnou",
+    "caption": "Zadní trakt gymnázia se starou tělocvičnou. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 34,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-ambit-1.jpg",
+    "title": "Křížová chodba kláštera",
+    "caption": "Křížová chodba kláštera. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-ambit-2.jpg",
+    "title": "Křížová chodba kláštera z druhé strany",
+    "caption": "Křížová chodba kláštera z druhé strany. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-rajsky-dvur.jpg",
+    "title": "Rajský dvůr kláštera s arkádami",
+    "caption": "Rajský dvůr kláštera s arkádami. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-jatky-plynarna-od-reky.jpg",
+    "title": "Jatky a plynojem přes řeku Sázavu",
+    "caption": "Jatky a plynojem přes řeku Sázavu. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-jatky-lednice-1930.jpg",
+    "title": "Jatky s lednicí přes Sázavu, rok 1930",
+    "caption": "Jatky s lednicí přes Sázavu, rok 1930. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
+    "src": "images/archive/tatuv-chalupa-u-jatek.jpg",
+    "title": "Usedlost se šindelovou střechou U Plynárny",
+    "caption": "Usedlost se šindelovou střechou U Plynárny. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-stodola.jpg",
+    "title": "Hospodářský dvůr s velkou stodolou",
+    "caption": "Hospodářský dvůr s velkou stodolou. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1930,
+    "theme": "Žižkova a okraj města",
+    "street": "Žižkova a okraj města",
+    "itemId": null,
+    "place": "Žižkova a okraj města",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
     "src": "images/archive/archiv-dolni-ulice-1931.jpg",
     "title": "Dolní ulice, 30. srpna 1931, slavnostní průvod jezdců u hotelu Zita",
     "caption": "Dolní ulice, 30. srpna 1931, slavnostní průvod jezdců u hotelu Zita (kolorovaný dobový snímek)",
@@ -750,6 +1058,90 @@ const ARCHIVE = [
     "approx": true
   },
   {
+    "src": "images/archive/tatuv-husova-hartman-ke-klasteru.jpg",
+    "title": "Pohled ke klášteru ze Smetanova náměstí, cedule HARTMAN",
+    "caption": "Pohled ke klášteru ze Smetanova náměstí, cedule HARTMAN. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1935,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": 28,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-ke-klasteru.jpg",
+    "title": "Pohled ke klášteru s koňským povozem",
+    "caption": "Pohled ke klášteru s koňským povozem. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1935,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": 28,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-fotoatelier.jpg",
+    "title": "Fotoateliér v Husově ulici",
+    "caption": "Fotoateliér v Husově ulici. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1935,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-dlazdena-ulice.jpg",
+    "title": "Dlouhá ulice se starou přízemní zástavbou",
+    "caption": "Dlouhá ulice se starou přízemní zástavbou. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1935,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-kolna-naproti-jatkam.jpg",
+    "title": "Dřevěná kolna u Cihlářského potoka",
+    "caption": "Dřevěná kolna u Cihlářského potoka. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1935,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-budova-vlajka.jpg",
+    "title": "Boční křídlo gymnázia za okupace",
+    "caption": "Boční křídlo gymnázia za okupace. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1942,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 34,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-pohled-shora.jpg",
+    "title": "Pohled shora na klášter a poválečné demolice",
+    "caption": "Pohled shora na klášter a poválečné demolice. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1946,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
     "src": "images/archive/archiv-husova-ulice-1947.jpg",
     "title": "Husova ulice, rok 1947, barokní štít s nápisem Cukrářství",
     "caption": "Husova ulice, rok 1947, barokní štít s nápisem Cukrářství (kolorovaný dobový snímek)",
@@ -757,6 +1149,54 @@ const ARCHIVE = [
     "theme": "Ulice a občanská vybavenost",
     "itemId": null,
     "place": "Husova ulice"
+  },
+  {
+    "src": "images/archive/tatuv-stavba-lavky.jpg",
+    "title": "Stavba dřevěné lávky přes Sázavu u jatek",
+    "caption": "Stavba dřevěné lávky přes Sázavu u jatek. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1955,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-plynarna-konstrukce.jpg",
+    "title": "Plynojem v ocelové konstrukci",
+    "caption": "Plynojem v ocelové konstrukci. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1960,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-lavka-u-jatek-zima.jpg",
+    "title": "Dřevěná lávka u jatek v zimě",
+    "caption": "Dřevěná lávka u jatek v zimě. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1960,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-pohled-pres-louku.jpg",
+    "title": "Pohled přes louku na usedlost na okraji města",
+    "caption": "Pohled přes louku na usedlost na okraji města. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1960,
+    "theme": "Žižkova a okraj města",
+    "street": "Žižkova a okraj města",
+    "itemId": null,
+    "place": "Žižkova a okraj města",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
   },
   {
     "src": "images/archive/archiv-dekansky-kostel-mariansky-sloup.jpg",
@@ -816,6 +1256,66 @@ const ARCHIVE = [
     "theme": "Asanace starého Brodu",
     "itemId": null,
     "place": "V Rámech",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-dlouhy-dum-auto.jpg",
+    "title": "Husova ulice v 70. letech 20. století",
+    "caption": "Husova ulice v 70. letech 20. století. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1970,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-dum-159.jpg",
+    "title": "Barokní štítový dům čp. 159 v Husově ulici, 70. léta",
+    "caption": "Barokní štítový dům čp. 159 v Husově ulici, 70. léta. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1970,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-rekonstrukce.jpg",
+    "title": "Oprava střechy domku v Husově ulici, 70. léta",
+    "caption": "Oprava střechy domku v Husově ulici, 70. léta. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1970,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-plynarna-demolice.jpg",
+    "title": "Demolice jatek a plynárny",
+    "caption": "Demolice jatek a plynárny. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1970,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-lavka-u-jatek-odraz.jpg",
+    "title": "Dřevěná lávka u jatek s odrazem ve vodě",
+    "caption": "Dřevěná lávka u jatek s odrazem ve vodě. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1970,
+    "theme": "U Plynárny, jatky a Sázava",
+    "street": "U Plynárny, jatky a Sázava",
+    "itemId": null,
+    "place": "U Plynárny, jatky a Sázava",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
     "approx": true
   },
   {
@@ -996,6 +1496,42 @@ const ARCHIVE = [
     "approx": true
   },
   {
+    "src": "images/archive/tatuv-husova-patrovy-dum.jpg",
+    "title": "Patrový nárožní dům v Husově ulici, 70.–80. léta",
+    "caption": "Patrový nárožní dům v Husově ulici, 70.–80. léta. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1975,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-klaster-kostel-celne.jpg",
+    "title": "Průčelí kostela sv. Rodiny, 70.–80. léta",
+    "caption": "Průčelí kostela sv. Rodiny, 70.–80. léta. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1975,
+    "theme": "Smetanovo náměstí – klášter a gymnázium",
+    "street": "Smetanovo náměstí – klášter a gymnázium",
+    "itemId": 28,
+    "place": "Smetanovo náměstí – klášter a gymnázium",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
+    "src": "images/archive/tatuv-husova-restaurace.jpg",
+    "title": "Nárožní restaurace u hlavní silnice, 70.–80. léta",
+    "caption": "Nárožní restaurace u hlavní silnice, 70.–80. léta. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": 1975,
+    "theme": "Žižkova a okraj města",
+    "street": "Žižkova a okraj města",
+    "itemId": null,
+    "place": "Žižkova a okraj města",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)",
+    "approx": true
+  },
+  {
     "src": "images/archive/archiv-dolni-ulice-stara.jpg",
     "title": "Dolní ulice",
     "caption": "Dolní ulice (kolorovaný dobový snímek)",
@@ -1085,5 +1621,71 @@ const ARCHIVE = [
     "theme": "Ulice a občanská vybavenost",
     "itemId": null,
     "place": "Havlíčkův Brod"
+  },
+  {
+    "src": "images/archive/tatuv-dum-mansardova-strecha.jpg",
+    "title": "Barokní dům s mansardovou střechou v Kobzinově ulici",
+    "caption": "Barokní dům s mansardovou střechou v Kobzinově ulici. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": null,
+    "theme": "Štáflova (Kobzinova) a děkanský kostel",
+    "street": "Štáflova (Kobzinova) a děkanský kostel",
+    "itemId": 23,
+    "place": "Štáflova (Kobzinova) a děkanský kostel",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
+    "src": "images/archive/tatuv-dobrovskeho-dum-s-branou.jpg",
+    "title": "Barokní dům s klenutou bránou u děkanského kostela",
+    "caption": "Barokní dům s klenutou bránou u děkanského kostela. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": null,
+    "theme": "Štáflova (Kobzinova) a děkanský kostel",
+    "street": "Štáflova (Kobzinova) a děkanský kostel",
+    "itemId": 26,
+    "place": "Štáflova (Kobzinova) a děkanský kostel",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
+    "src": "images/archive/tatuv-barokni-dum-stit.jpg",
+    "title": "Barokní dům se svatým obrázkem ve štítu",
+    "caption": "Barokní dům se svatým obrázkem ve štítu. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": null,
+    "theme": "Štáflova (Kobzinova) a děkanský kostel",
+    "street": "Štáflova (Kobzinova) a děkanský kostel",
+    "itemId": 26,
+    "place": "Štáflova (Kobzinova) a děkanský kostel",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
+    "src": "images/archive/tatuv-stodoly-sloup.jpg",
+    "title": "Zimní pohled od děkanského kostela se stodolami",
+    "caption": "Zimní pohled od děkanského kostela se stodolami. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": null,
+    "theme": "Štáflova (Kobzinova) a děkanský kostel",
+    "street": "Štáflova (Kobzinova) a děkanský kostel",
+    "itemId": 26,
+    "place": "Štáflova (Kobzinova) a děkanský kostel",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
+  },
+  {
+    "src": "images/archive/tatuv-pametni-deska.jpg",
+    "title": "Pamětní deska Měšťanského pivovaru čp. 27",
+    "caption": "Pamětní deska Měšťanského pivovaru čp. 27. Z tátova archivu (retušovaný dobový snímek)",
+    "year": null,
+    "theme": "Pivovarská a Havlíčkovo náměstí",
+    "street": "Pivovarská a Havlíčkovo náměstí",
+    "itemId": null,
+    "place": "Pivovarská a Havlíčkovo náměstí",
+    "note": "Z tátova archivu (retušovaný dobový snímek)"
+  },
+  {
+    "src": "images/archive/tatuv-husova-prizemni-dum.jpg",
+    "title": "Přízemní klasicistní dům v Husově ulici",
+    "caption": "Přízemní klasicistní dům v Husově ulici. Z tátova archivu (kolorovaný dobový snímek)",
+    "year": null,
+    "theme": "Husova a Smetanovo náměstí",
+    "street": "Husova a Smetanovo náměstí",
+    "itemId": null,
+    "place": "Husova a Smetanovo náměstí",
+    "note": "Z tátova archivu (kolorovaný dobový snímek)"
   }
 ];

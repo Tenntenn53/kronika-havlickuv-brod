@@ -174,7 +174,7 @@ function openArchiveLightbox(idx){
   lbItem={photos:ARCHIVE.map(x=>({src:x.src,alt:x.caption}))}; lbIdx=idx; lb.hidden=false; showLb();
 }
 function historyHtml(it){
-  const list=ARCHIVE.filter(x=>x.itemId===it.id);
+  const list=ARCHIVE.filter(x=>x.itemId===it.id).slice().sort((a,b)=>(a.year==null)-(b.year==null)||(a.year||9999)-(b.year||9999));
   if(!list.length) return '';
   return '<h3>Jak to vypadalo dřív</h3><div class="timeline">'+list.map(x=>{
     const idx=ARCHIVE.indexOf(x);
@@ -188,3 +188,18 @@ compareRange.addEventListener('input',setCompare); setCompare();
 
 // Ochrana fotek: pravé tlačítko nad obrázky
 document.addEventListener('contextmenu',e=>{ if(e.target.closest('img')) e.preventDefault(); });
+
+// --- Rozcestník podle ulic a čtvrtí ---
+const STREET_ORDER=['Štáflova (Kobzinova) a děkanský kostel','Pivovarská a Havlíčkovo náměstí','Husova a Smetanovo náměstí','Smetanovo náměstí – klášter a gymnázium','U Plynárny, jatky a Sázava','Žižkova a okraj města'];
+function renderStreets(){
+  const el=document.getElementById('streets'); if(!el) return;
+  el.innerHTML=STREET_ORDER.map(st=>{
+    const list=ARCHIVE.filter(x=>x.street===st).slice().sort((a,b)=>(a.year==null)-(b.year==null)||(a.year||9999)-(b.year||9999));
+    if(!list.length) return '';
+    return '<div class="street"><h3>'+esc(st)+' <span class="street-count">'+list.length+' fotek</span></h3><div class="archive-grid">'+
+      list.map(x=>{const idx=ARCHIVE.indexOf(x);
+        return '<button class="archive-card" onclick="openArchiveLightbox('+idx+')"><img src="'+x.src+'" alt="'+esc(x.caption)+'" loading="lazy"><span class="archive-card-body" style="display:block"><span class="archive-year">'+yearLabel(x)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.note||'')+'</p></span></button>';}).join('')+
+      '</div></div>';
+  }).join('');
+}
+renderStreets();
